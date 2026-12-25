@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      const yourName = prompt("What is your name?");
+      const valentineName = prompt("What is your valentine's name?");
+      if (yourName && valentineName) {
+        location.href = `https://love-verse.latenightcoders.site?yourName=${yourName}&valentineName=${valentineName}`;
+      } else {
+        alert("Please enter valid names");
+        location.reload();
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -12,12 +12,14 @@ indexRouter.get('/', async function (req, res) {
         if (!yourName || !valentineName)
             throw new Error("Your name and your valentine name are required")
 
+        const startTime = performance.now();
+
         const openai = new OpenAI({
             apiKey: process.env.OPENAI_API_KEY,
         });
 
         const response = await openai.chat.completions.create({
-            model: "gpt-4",
+            model: "gpt-4-0613",
             messages: [
                 {
                     "role": "system",
@@ -34,6 +36,11 @@ indexRouter.get('/', async function (req, res) {
             frequency_penalty: 0,
             presence_penalty: 0,
         });
+
+        const executionTime = performance.now() - startTime;
+
+        console.log("Execution Time: ", executionTime, "ms");
+
 
         res.status(200).json({
             status: "success",
